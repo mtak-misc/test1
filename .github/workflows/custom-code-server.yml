@@ -11,7 +11,7 @@ jobs:
         run: |
            sudo apt-get update
            sudo apt-get update && sudo apt-get install --only-upgrade -y \
-             $(dpkg-query -W -f='${Package}\n' 'docker*' 'containerd*' 2>/dev/null)
+             $(apt list --upgradable 2>/dev/null | awk -F'/' '/^(docker|containerd|moby)/ {print $1}')
            
            echo 'FROM codercom/code-server:latest
 
