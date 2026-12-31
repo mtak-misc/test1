@@ -1,0 +1,40 @@
+name: build-custom-code-server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare for build
+        run: |
+           sudo apt-get update
+           sudo apt-get -y upgrade
+           echo 'FROM codercom/code-server:latest
+
+           USER root
+
+           ENV DEBIAN_FRONTEND=noninteractive \
+               TZ=Asia/Tokyo
+
+           RUN apt-get update && \
+               apt-get upgrade -y && \
+               apt-get install -y --no-install-recommends tzdata && \
+               apt-get install -y bubblewrap socat && \
+               ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
+               echo $TZ > /etc/timezone && \
+               apt-get clean && \
+               rm -rf /var/lib/apt/lists/*
+
+           ENV DEBIAN_FRONTEND=
+
+           USER coder' > ./Dockerfile
+      - name: Build 
+        run: |
+           docker build -t docker.io/library/code-server:custom .
+           docker save docker.io/library/code-server:custom > /tmp/code-server.tar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: code-server
+          path: /tmp/code-server.tar
