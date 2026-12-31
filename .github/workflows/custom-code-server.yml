@@ -10,12 +10,9 @@ jobs:
       - name: Prepare for build
         run: |
            sudo apt-get update
-           sudo apt-get install --only-upgrade -y \
-             docker-ce \
-             docker-ce-cli \
-             containerd.io \
-             docker-buildx-plugin \
-             docker-compose-plugin
+           sudo apt-get update && sudo apt-get install --only-upgrade -y \
+             $(dpkg-query -W -f='${Package}\n' 'docker*' 'containerd*' 2>/dev/null)
+           
            echo 'FROM codercom/code-server:latest
 
            USER root
