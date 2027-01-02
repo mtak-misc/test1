@@ -29,8 +29,8 @@ jobs:
            CMD ["serve-web", "--host", "0.0.0.0", "--port", "8000", "--accept-server-license-terms"]' > ./Dockerfile
       - name: Build 
         run: |
-           docker build -t docker.io/library/vscode-server:custom .
-           docker save docker.io/library/vscode-server:custom > /tmp/vscode-server.tar
+           docker build -t docker.io/library/vscode-server:latest .
+           docker save docker.io/library/vscode-server:latest > /tmp/vscode-server.tar
       - uses: actions/upload-artifact@v7
         with:
           name: vscode-server
