@@ -23,15 +23,13 @@ jobs:
            RUN apt-get update && \
                apt-get upgrade -y && \
                apt-get install -y --no-install-recommends tzdata && \
-               apt-get install -y bubblewrap socat slirp4netns iproute2 iptables　python3 python3-pip python3-venv ca-certificates curl gnupg && \
+               apt-get install -y bubblewrap socat slirp4netns iproute2 iptables python3 python3-pip python3-venv ca-certificates curl gnupg && \
+               curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
+               apt install -y nodejs && \
                ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
-               echo $TZ > /etc/timezone && 
-           RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
-               apt install -y nodejs
-
-           RUN apt-get clean && \
+               echo $TZ > /etc/timezone && \ 
+               apt-get clean && \
                rm -rf /var/lib/apt/lists/*
-
 
            ENV DEBIAN_FRONTEND=
 
