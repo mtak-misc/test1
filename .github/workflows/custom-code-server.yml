@@ -12,6 +12,7 @@ jobs:
            sudo apt-get update
            sudo apt-get update && sudo apt-get install --only-upgrade -y \
              $(apt list --upgradable 2>/dev/null | awk -F'/' '/^(docker|containerd|moby)/ {print $1}')
+           sudo apt-get install -y slirp4netns iproute2 iptables
            
            echo 'FROM codercom/code-server:latest
 
