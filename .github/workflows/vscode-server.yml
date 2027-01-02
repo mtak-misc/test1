@@ -21,8 +21,7 @@ jobs:
                && tar -xf /tmp/vscode_cli.tar.gz -C /usr/local/bin \
                && rm /tmp/vscode_cli.tar.gz
            
-           CMD ["code", "serve-web", "--host", "0.0.0.0", "--port", "8000", "--without-connection-token"]
-           ' > ./Dockerfile
+           CMD ["code", "serve-web", "--host", "0.0.0.0", "--port", "8000", "--without-connection-token"]' > ./Dockerfile
       - name: Build 
         run: |
            docker build -t docker.io/library/code-server:custom .
