@@ -12,7 +12,6 @@ jobs:
            sudo apt-get update
            sudo apt-get update && sudo apt-get install --only-upgrade -y \
              $(apt list --upgradable 2>/dev/null | awk -F'/' '/^(docker|containerd|moby)/ {print $1}')
-           sudo apt-get install -y slirp4netns iproute2 iptables
            
            echo 'FROM codercom/code-server:latest
 
@@ -24,7 +23,7 @@ jobs:
            RUN apt-get update && \
                apt-get upgrade -y && \
                apt-get install -y --no-install-recommends tzdata && \
-               apt-get install -y bubblewrap socat && \
+               apt-get install -y bubblewrap socat slirp4netns iproute2 iptables && \
                ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
                echo $TZ > /etc/timezone && \
                apt-get clean && \
