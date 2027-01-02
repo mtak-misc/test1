@@ -18,7 +18,7 @@ jobs:
            RUN apt-get update && apt-get install -y curl git ca-certificates \
                && rm -rf /var/lib/apt/lists/*
            
-           RUN curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output /tmp/vscode_cli.tar.gz \
+           RUN curl -Lk "https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64" --output /tmp/vscode_cli.tar.gz \
                && tar -xf /tmp/vscode_cli.tar.gz -C /usr/local/bin \
                && rm /tmp/vscode_cli.tar.gz
            
